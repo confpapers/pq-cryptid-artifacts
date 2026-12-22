@@ -132,6 +132,22 @@ python3 bench_exact_modq.py
 echo "==> Running native AVX-512 LaBRADOR agg_sig reference"
 (cd "$WORK_DIR/lazer/python/agg_sig" && python3 agg_sig.py) | tee "$WORK_DIR/pq_params/labrador_agg_sig.log"
 
+echo "==> Installing OpenSSL >= 3.5 via micromamba and running single-host Table III benchmark"
+if [ ! -x "$HOME/bin/micromamba" ]; then
+  mkdir -p "$HOME/bin"
+  curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+    | tar -xvj -C "$HOME/bin" --strip-components=1 bin/micromamba
+fi
+if [ ! -d "$HOME/.local/share/mamba/envs/ossl35" ]; then
+  "$HOME/bin/micromamba" create -y -q -n ossl35 -c conda-forge "openssl>=3.5" python=3.12 numpy
+fi
+cp "$REPO_ROOT/scripts/bench_local_unified.py" "$WORK_DIR/"
+cp "$REPO_ROOT/scripts/check_msis_ahw.py" "$WORK_DIR/"
+(cd "$WORK_DIR" && "$HOME/bin/micromamba" run -n ossl35 python3 bench_local_unified.py)
+(cd "$WORK_DIR" && python3 check_msis_ahw.py)
+
 echo "==> Done! Results saved to:"
 echo "    $WORK_DIR/pq_params/exact_modq_results.json"
 echo "    $WORK_DIR/pq_params/labrador_agg_sig.log"
+echo "    $WORK_DIR/local_unified_bench.json"
+echo "    $WORK_DIR/msis_ahw_results.json"

@@ -18,14 +18,16 @@ pq-cryptid-artifacts/
 │   ├── pq_l2_bc_params.h            # Generated lattice-estimator-verified LaZer header (L2)
 │   └── pq_l3_bc_params.h            # Generated lattice-estimator-verified LaZer header (L3)
 ├── scripts/
-│   ├── bench_local_unified.py       # Table III: OpenSSL 3.5.5 keygen/sign/verify + SHAKE-256 Merkle
+│   ├── bench_local_unified.py       # Table III: OpenSSL 3.6.5 keygen/sign/verify + SHAKE-256 Merkle
 │   ├── bench_exact_modq.py          # Table IV Part A: exact q=8,380,417 LaZer (b)+(c) proofs
 │   ├── pq_cryptid_constraints.py    # Table IV Part B: Keccak-f[1600] & Z_q constraint estimates
+│   ├── check_msis_ahw.py            # Standalone [A_hw | I] MSIS Core-SVP bound check
 │   └── bench_lazer_core.py          # Earlier non-AVX-512 proxy benchmark (kept for provenance)
 ├── results/
-│   ├── local_unified_bench.json     # Raw Table III outputs (Ryzen 7 5700G, OpenSSL 3.5.5)
+│   ├── local_unified_bench.json     # Raw Table III outputs (GCP c3-standard-4, Xeon 8481C, OpenSSL 3.6.5)
 │   ├── exact_modq_results.json      # Raw Table IV Part A outputs (GCP c3-standard-4, AVX-512)
 │   ├── constraint_counts.json       # Raw Table IV Part B analytical estimates
+│   ├── msis_ahw_results.json        # Standalone [A_hw | I] MSIS check (BKZ-2000+ lower bound)
 │   └── lazer_bench_results.json     # Raw proxy outputs (provenance only)
 └── gcp/
     └── setup_and_run.sh             # End-to-end AVX-512 build & benchmark script
@@ -35,17 +37,19 @@ pq-cryptid-artifacts/
 
 ## Summary of Measured Results
 
-### 1. Local Microbenchmarks (Table III)
-Host: **AMD Ryzen 7 5700G**, Linux 7.0, Python 3.14.4, OpenSSL 3.5.5, NumPy 2.3.5 (`results/local_unified_bench.json`).
+### 1. Local Microbenchmarks (Table III — Single-Host Xeon 8481C)
+Host: **GCP `c3-standard-4`** (`us-central1-a`), **Intel Xeon Platinum 8481C** (Sapphire Rapids, full AVX-512), Ubuntu 24.04 LTS, Python 3.12.16, **OpenSSL 3.6.5**, NumPy 2.5.5 (`results/local_unified_bench.json`).
 
 | Operation (ms) | Ed25519 | ML-DSA-44 | ML-DSA-65 |
 | :--- | :---: | :---: | :---: |
-| Keygen mean | N/R\* | 0.082 | 0.145 |
-| Sign / Verify mean | 0.031 / 0.085 | 0.485 / 0.092 | 0.776 / 0.143 |
-| Merkle non-mem. prove p50/p95 (10k leaves) | N/A | 0.002 / 0.002 | 0.002 / 0.002 |
-| Merkle non-mem. verify p50/p95 (10k leaves) | N/A | 0.024 / 0.029 | 0.024 / 0.029 |
+| Keygen mean (OpenSSL 3.6.5) | N/R\* | 0.105 | 0.188 |
+| Sign / Verify mean (OpenSSL 3.6.5) | 0.033 / 0.107 | 0.574 / 0.113 | 0.928 / 0.173 |
+| Merkle non-mem. prove p50/p95 (10k leaves) | N/A | 0.003 / 0.003 | 0.003 / 0.003 |
+| Merkle non-mem. verify p50/p95 (10k leaves) | N/A | 0.029 / 0.033 | 0.029 / 0.033 |
 
 *\*`openssl speed ed25519` reports sign and verify only.*
+
+Standalone `[A_hw | I]` Gaussian-heuristic check (`scripts/check_msis_ahw.py`, `results/msis_ahw_results.json`): for $\ker([A_{\mathrm{hw}} \mid I])$ at $q = 8{,}380{,}417$ and $d = 256$, the Claim 3 extraction bounds ($2\beta' = 181.02$ for L2 `4×8`, $n=2{,}048$; $424.53$ for L3 `6×11`, $n=2{,}816$) lie roughly **175×–181× below** the Gaussian-heuristic shortest-vector length ($\approx 3.2 \times 10^4$ at L2, $\approx 7.7 \times 10^4$ at L3), so with overwhelming probability no such short kernel vector exists.
 
 ### 2. Exact mod-q LaZer Combined `(b)+(c)` Proofs (Table IV Part A)
 Host: **GCP `c3-standard-4`** (`us-central1-a`), **Intel Xeon Platinum 8481C** (Sapphire Rapids, full AVX-512), Ubuntu 24.04 LTS, LaZer commit `b958e247`, 20 timed runs + 3 warmup (`results/exact_modq_results.json`).
@@ -114,8 +118,12 @@ gcloud compute ssh pq-avx512 --zone=us-central1-a --command="bash ~/pq-cryptid-a
 ```bash
 gcloud compute scp --zone=us-central1-a \
   pq-avx512:~/pq_work/pq_params/exact_modq_results.json \
+  pq-avx512:~/pq_work/local_unified_bench.json \
+  pq-avx512:~/pq_work/msis_ahw_results.json \
   pq-cryptid-artifacts/results/
 ```
+
+*(To reproduce Table III standalone on the same GCP VM, `setup_and_run.sh` installs `openssl>=3.5` via `micromamba` and runs `scripts/bench_local_unified.py` plus `scripts/check_msis_ahw.py` automatically.)*
 
 ### Step 5: Delete the VM When Done
 ```bash

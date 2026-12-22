@@ -1,0 +1,28 @@
+[
+  {
+    "name": "L2 (ML-DSA-44) [A_hw | I]",
+    "k": 4,
+    "l": 4,
+    "d": 256,
+    "q": 8380417,
+    "lattice_dim_n": 2048,
+    "vol_exponent_kd": 1024,
+    "beta_prime_l2": 90.51,
+    "two_beta_prime_l2": 181.02,
+    "gaussian_heuristic_l2": 31700.1,
+    "ratio_gh_over_2beta": 175.1
+  },
+  {
+    "name": "L3 (ML-DSA-65) [A_hw | I]",
+    "k": 6,
+    "l": 5,
+    "d": 256,
+    "q": 8380417,
+    "lattice_dim_n": 2816,
+    "vol_exponent_kd": 1536,
+    "beta_prime_l2": 212.26,
+    "two_beta_prime_l2": 424.53,
+    "gaussian_heuristic_l2": 76719.5,
+    "ratio_gh_over_2beta": 180.7
+  }
+]
