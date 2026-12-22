@@ -1,0 +1,91 @@
+{
+  "merkle_leaves": 10000,
+  "levels": [
+    {
+      "level": "ML-DSA-44",
+      "fips204": {
+        "k": 4,
+        "l": 4,
+        "eta": 2,
+        "gamma2": 95232
+      },
+      "combined_bc_ring_relation": {
+        "matrix_dim_m_by_n": [
+          8,
+          20
+        ],
+        "witness_coeffs": 5120
+      },
+      "keccak_f1600_breakdown": {
+        "h_com_hw_reused": 46,
+        "(a)_mldsa_root_verify": {
+          "mu_hash": 2,
+          "c_tilde_hash": 7,
+          "sample_in_ball": 2,
+          "subtotal": 11
+        },
+        "(d)_merkle_paths_N10k": {
+          "depth": 14,
+          "leaf_plus_paths": 30
+        },
+        "(e)_policy_digest": 1,
+        "total_revised_m2": 88,
+        "old_total_without_separate_leaf": 197,
+        "old_total_with_separate_leaf": 243,
+        "reduction_vs_old_pct": 63.8
+      },
+      "constraints": {
+        "binary_and_gates_only_chi": 3379200,
+        "highbits_usehint_coeffs": 1024,
+        "highbits_bit_decomp_constraints": 23552,
+        "prime_field_zq_estimate_shake": 13223552,
+        "prime_field_zq_estimate_poseidon2_merkle": 8732552,
+        "per_perm_and_only": 38400,
+        "per_perm_prime_field_est": 150000
+      }
+    },
+    {
+      "level": "ML-DSA-65",
+      "fips204": {
+        "k": 6,
+        "l": 5,
+        "eta": 4,
+        "gamma2": 261888
+      },
+      "combined_bc_ring_relation": {
+        "matrix_dim_m_by_n": [
+          12,
+          28
+        ],
+        "witness_coeffs": 7168
+      },
+      "keccak_f1600_breakdown": {
+        "h_com_hw_reused": 68,
+        "(a)_mldsa_root_verify": {
+          "mu_hash": 2,
+          "c_tilde_hash": 7,
+          "sample_in_ball": 2,
+          "subtotal": 11
+        },
+        "(d)_merkle_paths_N10k": {
+          "depth": 14,
+          "leaf_plus_paths": 30
+        },
+        "(e)_policy_digest": 1,
+        "total_revised_m2": 110,
+        "old_total_without_separate_leaf": 299,
+        "old_total_with_separate_leaf": 367,
+        "reduction_vs_old_pct": 70.0
+      },
+      "constraints": {
+        "binary_and_gates_only_chi": 4224000,
+        "highbits_usehint_coeffs": 1536,
+        "highbits_bit_decomp_constraints": 35328,
+        "prime_field_zq_estimate_shake": 16535328,
+        "prime_field_zq_estimate_poseidon2_merkle": 12044328,
+        "per_perm_and_only": 38400,
+        "per_perm_prime_field_est": 150000
+      }
+    }
+  ]
+}

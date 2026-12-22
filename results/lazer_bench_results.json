@@ -1,0 +1,71 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "lazer_commit": "b958e247a2fdb9593b3c25c9603c6c5305c19420"
+  },
+  "benchmarks": [
+    {
+      "name": "LaZer kyber1024 (proxy: ML-DSA-44 dims m=4, n=8, eta=2, smaller mod)",
+      "deg": 256,
+      "mod": 3329,
+      "mod_bits": 12,
+      "dim": [
+        4,
+        8
+      ],
+      "wlinf": 2,
+      "iters": 20,
+      "proof_bytes_mean": 19010.7,
+      "proof_bytes_min": 18997,
+      "proof_bytes_max": 19025,
+      "proof_kb_mean": 18.57,
+      "prove": {
+        "mean_ms": 43.068,
+        "p50_ms": 41.711,
+        "p95_ms": 70.965,
+        "min_ms": 25.626,
+        "max_ms": 83.74
+      },
+      "verify": {
+        "mean_ms": 17.593,
+        "p50_ms": 17.537,
+        "p95_ms": 18.127,
+        "min_ms": 17.053,
+        "max_ms": 18.251
+      }
+    },
+    {
+      "name": "LaZer demo (proxy: ML-DSA-44 dims m=4, n=8, 32-bit mod > 23-bit q)",
+      "deg": 256,
+      "mod": 4294962689,
+      "mod_bits": 32,
+      "dim": [
+        4,
+        8
+      ],
+      "wlinf": 1,
+      "iters": 20,
+      "proof_bytes_mean": 22937.9,
+      "proof_bytes_min": 22921,
+      "proof_bytes_max": 22947,
+      "proof_kb_mean": 22.4,
+      "prove": {
+        "mean_ms": 50.473,
+        "p50_ms": 42.246,
+        "p95_ms": 93.971,
+        "min_ms": 30.229,
+        "max_ms": 100.939
+      },
+      "verify": {
+        "mean_ms": 20.338,
+        "p50_ms": 20.344,
+        "p95_ms": 20.736,
+        "min_ms": 19.681,
+        "max_ms": 21.015
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "machine": {
+    "instance": "GCP c3-standard-4 (us-central1-a)",
+    "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "lazer_commit": "b958e247a2fdb9593b3c25c9603c6c5305c19420",
+    "avx512": true
+  },
+  "exact_modq_combined_bc": [
+    {
+      "label": "ML-DSA-44-L2",
+      "deg": 256,
+      "mod": 8380417,
+      "mod_bits": 23,
+      "dim": [
+        8,
+        20
+      ],
+      "k": 4,
+      "l": 4,
+      "eta": 2,
+      "r_hw_polys": 12,
+      "witness_coeffs": 5120,
+      "iters": 20,
+      "proof_bytes_mean": 30140.0,
+      "proof_bytes_min": 30116,
+      "proof_bytes_max": 30158,
+      "proof_kb_mean": 29.43,
+      "prove": {
+        "mean_ms": 151.067,
+        "p50_ms": 132.594,
+        "p95_ms": 244.429,
+        "min_ms": 105.236,
+        "max_ms": 298.316
+      },
+      "verify": {
+        "mean_ms": 79.564,
+        "p50_ms": 79.593,
+        "p95_ms": 80.419,
+        "min_ms": 78.59,
+        "max_ms": 80.794
+      }
+    },
+    {
+      "label": "ML-DSA-65-L3",
+      "deg": 256,
+      "mod": 8380417,
+      "mod_bits": 23,
+      "dim": [
+        12,
+        28
+      ],
+      "k": 6,
+      "l": 5,
+      "eta": 4,
+      "r_hw_polys": 17,
+      "witness_coeffs": 7168,
+      "iters": 20,
+      "proof_bytes_mean": 36686.3,
+      "proof_bytes_min": 36656,
+      "proof_bytes_max": 36718,
+      "proof_kb_mean": 35.83,
+      "prove": {
+        "mean_ms": 221.997,
+        "p50_ms": 199.046,
+        "p95_ms": 315.907,
+        "min_ms": 173.208,
+        "max_ms": 324.333
+      },
+      "verify": {
+        "mean_ms": 135.646,
+        "p50_ms": 135.782,
+        "p95_ms": 136.336,
+        "min_ms": 134.68,
+        "max_ms": 136.458
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.so
+*.o
+*.a
+_pq_*_cffi.c
+_lazer_cffi.c
+lazer/
+*.log
+.DS_Store

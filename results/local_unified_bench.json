@@ -1,0 +1,55 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+    "os": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)"
+  },
+  "config": {
+    "iters": 1000,
+    "leaves": 10000,
+    "seconds": 3,
+    "seed": 2026
+  },
+  "openssl": {
+    "ed25519": {
+      "keygen_ms": null,
+      "sign_ms": 0.031,
+      "verify_ms": 0.085,
+      "keygen_per_s": null,
+      "sign_per_s": 32780.6,
+      "verify_per_s": 11768.7,
+      "raw_line": "253 bits EdDSA (Ed25519)   0.0000s   0.0001s  32780.6  11768.7"
+    },
+    "ML-DSA-44": {
+      "keygen_ms": 0.082,
+      "sign_ms": 0.485,
+      "verify_ms": 0.092,
+      "keygen_per_s": 12221.7,
+      "sign_per_s": 2063.0,
+      "verify_per_s": 10812.7,
+      "raw_line": "ML-DSA-44 0.000082s 0.000485s 0.000092s   12221.7    2063.0   10812.7"
+    },
+    "ML-DSA-65": {
+      "keygen_ms": 0.145,
+      "sign_ms": 0.776,
+      "verify_ms": 0.143,
+      "keygen_per_s": 6902.7,
+      "sign_per_s": 1289.3,
+      "verify_per_s": 7004.3,
+      "raw_line": "ML-DSA-65 0.000145s 0.000776s 0.000143s    6902.7    1289.3    7004.3"
+    }
+  },
+  "merkle": {
+    "prove_p50_p95_ms": [
+      0.002,
+      0.002
+    ],
+    "verify_p50_p95_ms": [
+      0.024,
+      0.029
+    ],
+    "leaves": 10000
+  }
+}
